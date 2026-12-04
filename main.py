@@ -213,13 +213,15 @@ def log_practice_page(state: State) -> Page:
         Header("Log Piano Practice Session"),
         SelectBox("selected_song", song_titles),
         SelectBox("minutes_spent", ["15", "30", "45", "60", "90"]),
+        Text("Mark as Mastered?"), 
+        CheckBox("mark_mastered", False),
         Button("Submit Session", save_practice),
         Button("Back to Dashboard", index)
     ])
 
 @route
 def save_practice(state: State, selected_song: str,
-                  minutes_spent: str) -> Page:
+                  minutes_spent: str, mark_mastered: bool) -> Page:
 
     """Updates practice minutes for the selected piece and increments sessions.
 
@@ -237,6 +239,8 @@ def save_practice(state: State, selected_song: str,
     for piece in state.pieces:
         if piece.title == selected_song:
             piece.minutes_practiced += added_mins
+            if mark_mastered:
+                piece.is_mastered = True
 
     state.logged_sessions += 1
     return index(state)
@@ -269,6 +273,7 @@ def filtered_repertoire(state: State) -> Page:
       if state.filter_difficulty == "All"
       or piece.difficulty == state.filter_difficulty
       for element in (
+          LineBreak(),
           Text(f"{piece.title} - Level: {piece.difficulty}"),
           LineBreak(),
       )
@@ -338,7 +343,7 @@ def theory_quiz(state: State) -> Page:
     """
 
     question = (
-        "Question: Which key sists directly to the left of the two black keys?"
+        "Question: Which key sits directly to the left of the two black keys?"
     )
 
     return Page(state, [
