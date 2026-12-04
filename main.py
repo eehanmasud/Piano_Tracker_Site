@@ -448,10 +448,10 @@ assert_equal(len(log_page.content) > 0, True)
 
 # save_practice route
 test_state_log = initial_state()
-logged_page = save_practice(test_state_log, "Clair de Lune", "35")
+logged_page = save_practice(test_state_log, "Clair de Lune", "35", True)
 assert_equal(logged_page.state, test_state_log)
 assert_equal(test_state_log.pieces[1].minutes_practiced, 80)
-assert_equal(test_state_log.pieces[1].is_mastered, False)
+assert_equal(test_state_log.pieces[1].is_mastered, True)
 
 # filtered_repertoire route
 test_state_filtered = initial_state()
